@@ -25,22 +25,22 @@
 //  back into servo mode first.
 // ===========================================================================
 
-#define FIRST_ID 1                   // drive servo IDs FIRST_ID..LAST_ID
-#define LAST_ID  4
+#define FIRST_ID 1 // drive servo IDs FIRST_ID..LAST_ID
+#define LAST_ID 4
 
-constexpr int8_t PIN_RX = 16;        // ESP32 GPIO16 (RX2) <- FE-URT-2 UART TX
-constexpr int8_t PIN_TX = 17;        // ESP32 GPIO17 (TX2) -> FE-URT-2 UART RX
-constexpr int    SPEED  = 1000;      // wheel-mode speed (steps/s)
+constexpr int8_t PIN_RX = 17; // ESP32 GPIO16 (RX2) <- FE-URT-2 UART TX
+constexpr int8_t PIN_TX = 16; // ESP32 GPIO17 (TX2) -> FE-URT-2 UART RX
+constexpr int SPEED = 1000;   // wheel-mode speed (steps/s)
 
 SMS_STS sts3032;
 
 void setup() {
-  Serial.begin(115200);                                // USB serial monitor
+  Serial.begin(115200); // USB serial monitor
   delay(300);
   Serial.println();
   Serial.println(F("STS3032 wheel-mode demo (FTServo library)"));
 
-  Serial2.begin(1000000, SERIAL_8N1, PIN_RX, PIN_TX);  // servo bus @ 1 Mbaud
+  Serial2.begin(1000000, SERIAL_8N1, PIN_RX, PIN_TX); // servo bus @ 1 Mbaud
   sts3032.pSerial = &Serial2;
   delay(50);
 
@@ -58,10 +58,12 @@ void setup() {
 
 void loop() {
   Serial.println(F("-> forward"));
-  for (int id = FIRST_ID; id <= LAST_ID; ++id) sts3032.WriteSpe(id, SPEED);
+  for (int id = FIRST_ID; id <= LAST_ID; ++id)
+    sts3032.WriteSpe(id, SPEED);
   delay(1000);
 
   Serial.println(F("-> reverse"));
-  for (int id = FIRST_ID; id <= LAST_ID; ++id) sts3032.WriteSpe(id, -SPEED);
+  for (int id = FIRST_ID; id <= LAST_ID; ++id)
+    sts3032.WriteSpe(id, -SPEED);
   delay(1000);
 }
